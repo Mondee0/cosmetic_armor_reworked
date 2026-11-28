@@ -1,0 +1,16 @@
+[package]
+name = "cosmetic_armor_reworked"
+version = "26.11.8"
+authors = ["Cloud"]
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+weft_sdk.workspace = true
+base_api.workspace = true
+
+[package.metadata.weft]
+dist = true

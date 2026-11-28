@@ -1,0 +1,30 @@
+mod.cosmetic_armor_reworked.name = Cosmetic Armor Reworked
+mod.cosmetic_armor_reworked.authors = Cloud
+mod.cosmetic_armor_reworked.url = https://github.com/Mondee0/cosmetic_armor_reworked
+
+config.cosmetic_armor_reworked.keep_on_death = Keep cosmetics on death
+config.cosmetic_armor_reworked.keep_on_death.tooltip = When off, cosmetic pieces fall where you die.\nWhen on, they stay with you.
+config.cosmetic_armor_reworked.disabled = Hide cosmetics on this client
+config.cosmetic_armor_reworked.disabled.tooltip = Turns the mod off for your own view (for PVP).\nThe server stops showing your cosmetic pieces while this is on.
+
+key.cosmetic_armor_reworked.open = Open cosmetic armor inventory
+
+menu.cosmetic_armor_reworked.cosmetic = Cosmetic Armor
+cosmetic_armor_reworked.title = Cosmetic Armor
+cosmetic_armor_reworked.worn = Armor you wear
+cosmetic_armor_reworked.cosmetic = Cosmetic pieces
+cosmetic_armor_reworked.open = Cosmetic armor
+cosmetic_armor_reworked.on = Cosmetics: on
+cosmetic_armor_reworked.off = Cosmetics: off
+cosmetic_armor_reworked.led_on = {#5ce65c}■{/}
+cosmetic_armor_reworked.led_off = {#6a6a6a}■{/}
+cosmetic_armor_reworked.skin_on = {#ffffff}■{/}
+cosmetic_armor_reworked.skin_off = {#6a6a6a}■{/}
+cosmetic_armor_reworked.toggle = Skin toggle. White = this piece is hidden, gray = shown.
+cosmetic_armor_reworked.show = Show
+cosmetic_armor_reworked.hide = Hide
+cosmetic_armor_reworked.disable = Disable cosmetics
+cosmetic_armor_reworked.enable = Enable cosmetics
+cosmetic_armor_reworked.disable_help = Hides your cosmetic pieces from everyone while on.
+cosmetic_armor_reworked.cleared = Cleared cosmetic armor for {0} player(s).
+cosmetic_armor_reworked.hat = Swapped the held item with the cosmetic helmet.
