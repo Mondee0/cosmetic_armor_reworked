@@ -16,12 +16,7 @@ pub fn register(r: &mut Registry) {
     // `wearable()` tags an item `worn/<slot>`. Give every piece that base (or another mod) made
     // wearable on a body part the matching cosmetic slot's tag as well, so the copy is accepted
     // there and the engine has a WORN texture/model to draw.
-    for (base, cosmetic) in [
-        ("base:head", &HEAD),
-        ("base:chest", &CHEST),
-        ("base:legs", &LEGS),
-        ("base:feet", &FEET),
-    ] {
+    for (base, cosmetic) in [("base:head", &HEAD), ("base:chest", &CHEST), ("base:legs", &LEGS), ("base:feet", &FEET)] {
         let pattern = format!("#worn/{base}");
         let tag = format!("worn/{}", cosmetic.name());
         r.edit_pattern::<kind::Item>(&pattern).tag(&tag);

@@ -1,6 +1,6 @@
 [package]
 name = "cosmetic_armor_reworked"
-version = "26.11.8"
+version = "26.12.1"
 authors = ["Cloud"]
 edition.workspace = true
 license.workspace = true

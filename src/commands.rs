@@ -30,7 +30,10 @@ pub fn register(r: &mut Registry) {
         let hand = w.selected_slot(p);
         let inv = w.inventory(p);
         let held = inv.get(hand);
-        let hat = inv.find_group(slots()[0].name()).map(|g| g.get(0)).unwrap_or_default();
+        let hat = inv
+            .find_group(slots()[0].name())
+            .map(|g| g.get(0))
+            .unwrap_or_default();
         if let Some(g) = inv.find_group(slots()[0].name()) {
             g.set(0, held);
         }

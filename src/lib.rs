@@ -52,8 +52,8 @@ fn init(r: &mut Registry) {
     client::register(r);
 }
 
-mod slots;
-mod server;
-mod ui;
-mod commands;
 mod client;
+mod commands;
+mod server;
+mod slots;
+mod ui;

@@ -3,7 +3,8 @@
 use weft_sdk::*;
 
 use crate::{
-    COSMETIC, COSMETIC_STACK, DISABLED_BIT, HIDDEN, HIDDEN_REAL, KEEP_ON_DEATH, OPEN_MENU, SET_DISABLED, SKIN_HIDDEN, SLOT_MAP, STASH, TOGGLE, slots,
+    COSMETIC, COSMETIC_STACK, DISABLED_BIT, HIDDEN, HIDDEN_REAL, KEEP_ON_DEATH, OPEN_MENU, SET_DISABLED, SKIN_HIDDEN, SLOT_MAP, STASH,
+    TOGGLE, slots,
 };
 
 pub fn register(r: &mut Registry) {
@@ -22,7 +23,9 @@ pub fn register(r: &mut Registry) {
     });
 
     let menu_clean = |m: &MenuCtx| sanitize_menu(m);
-    r.edit(&base_api::menus::INVENTORY).on_change(menu_clean).on_take(menu_clean);
+    r.edit(&base_api::menus::INVENTORY)
+        .on_change(menu_clean)
+        .on_take(menu_clean);
 
     r.packet(&TOGGLE, |p, slot| {
         let w = p.world();
@@ -105,7 +108,10 @@ pub fn clean(stack: ItemStack) -> Option<ItemStack> {
     let mut out = stack;
     let mut changed = false;
     if COSMETIC_STACK.on_stack_own(&out).is_some() {
-        out = out.without(&MODIFIERS).without(&DURABILITY).without(&COSMETIC_STACK);
+        out = out
+            .without(&MODIFIERS)
+            .without(&DURABILITY)
+            .without(&COSMETIC_STACK);
         changed = true;
     }
     if SKIN_HIDDEN.on_stack_own(&out).is_some() {
@@ -153,7 +159,13 @@ pub fn sanitize_menu(m: &MenuCtx) {
 /// which set comes first, so the screen must not guess.
 fn send_slot_map(w: &World, player: u64) {
     let inv = w.inventory(player);
-    let Some(first) = inv.find_group(EQUIPMENT_GROUP).and_then(|g| g.inventory_slot(0)).map(|s| s.slot) else { return };
+    let Some(first) = inv
+        .find_group(EQUIPMENT_GROUP)
+        .and_then(|g| g.inventory_slot(0))
+        .map(|s| s.slot)
+    else {
+        return;
+    };
     let index = |slot: &EquipmentSlot| {
         inv.find_group(slot.name())
             .and_then(|g| g.inventory_slot(0))
@@ -221,7 +233,11 @@ pub fn sync_player(w: &World, player: u64) {
         }
         let marked = HIDDEN_REAL.on_stack_own(&real).is_some();
         if shown[i] && !marked {
-            group.set(0, real.with(&WORN_TEXTURE, Text::new("")).with(&HIDDEN_REAL, 1));
+            group.set(
+                0,
+                real.with(&WORN_TEXTURE, Text::new(""))
+                    .with(&HIDDEN_REAL, 1),
+            );
         } else if !shown[i] && marked {
             group.set(0, real.without(&WORN_TEXTURE).without(&HIDDEN_REAL));
         }
